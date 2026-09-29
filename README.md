@@ -1,0 +1,1 @@
+Clone the repo, place `.json` files in the `data` folder, and then run `python main.py`. Outputs to `output.csv`.
