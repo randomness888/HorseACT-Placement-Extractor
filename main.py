@@ -1,6 +1,7 @@
 import csv
 import os
 import json
+from pathlib import Path
 
 def check_top_3_umas(json_data: list[dict]):
     out_rows = []
@@ -44,9 +45,9 @@ def get_all_umas(json_data: list[dict]):
 def main():
     path = "./data/"
     json_data = []
-    for filename in os.listdir(path):
-        if filename[:-5] != ".json": continue
-        with open(os.path.join(path, filename), "r", encoding="utf-8") as file:
+    for filename in [os.path.join(path, file) for file in os.listdir(path)]:
+        if Path(filename).suffix != ".json": continue
+        with open(filename, "r", encoding="utf-8") as file:
             json_data.append(json.load(file))
 
     get_all_umas(json_data)
