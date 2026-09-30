@@ -26,10 +26,11 @@ def get_all_umas(json_data: list[dict]):
         for uma in race_data["raceHorse"]:
             if uma["trainedCharaData"] is None: continue
             if uma["responseHorseData"]["owner_trainer_name"] != "":
-                trainer_name = uma["responseHorseData"]["owner_trainer_name"]
+                trainer_name = uma["responseHorseData"]["owner_trainer_name"].strip()
             else:
-                trainer_name = uma["responseHorseData"]["trainer_name"]
-            uma_table_name = f"{uma['charaName']} ({trainer_name}) - {uma['trainedCharaData']['rankScore']}"
+                trainer_name = uma["responseHorseData"]["trainer_name"].strip()
+            style_arr = ["", "Front", "Pace", "Late", "End"]
+            uma_table_name = f"{uma['charaName']} ({trainer_name}) - {style_arr[uma['responseHorseData']['running_style']]}, {uma['trainedCharaData']['rankScore']}"
             keys.add(uma_table_name)
             temp[uma_table_name] = uma["finishOrder"] + 1
         out_rows.append(temp)
