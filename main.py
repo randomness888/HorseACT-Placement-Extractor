@@ -3,21 +3,6 @@ import os
 import json
 from pathlib import Path
 
-def check_top_3_umas(json_data: list[dict]):
-    out_rows = []
-    for race_data in json_data:
-        temp = dict()
-        for uma in race_data["playerTeamMemberArray"]:
-            temp[uma["charaName"]] = uma["finishOrder"] + 1
-        out_rows.append(temp)
-
-    out_filename = "output.csv"
-
-    with open(out_filename, "w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, delimiter="\t", fieldnames=[k for k, v in out_rows[0].items()])
-        writer.writeheader()
-        writer.writerows(out_rows)
-
 def get_all_umas(json_data: list[dict]):
     out_rows = []
     keys: set[str] = set()
@@ -41,7 +26,7 @@ def get_all_umas(json_data: list[dict]):
         writer = csv.DictWriter(file, delimiter="\t", fieldnames=sorted(list(keys)))
         writer.writeheader()
         writer.writerows(out_rows)
-    
+
 
 def main():
     path = "./data/"
