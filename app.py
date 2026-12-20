@@ -213,8 +213,8 @@ HTML = """
     <h1>Uma Data Extractor</h1>
 
     <p>
-        Upload one or more JSON files and convert them
-        into a single CSV file.
+        Upload one or more horseACT JSON files and 
+        convert them into a single CSV file.
     </p>
 
     {% if error %}
